@@ -1,4 +1,4 @@
-# SprayWall
+# V1
 
 iOS app for mapping personal climbing spray walls and setting routes on them —
 the v1 implementation of [DESIGN.md](DESIGN.md).
@@ -9,11 +9,11 @@ with hold highlighting.
 
 ## Running
 
-Open `SprayWall.xcodeproj` in Xcode (16+) and run the **SprayWall** target on an
+Open `V1.xcodeproj` in Xcode (16+) and run the **V1** target on an
 iOS 18+ simulator or device. From the command line:
 
 ```sh
-xcodebuild -project SprayWall.xcodeproj -target SprayWall -sdk iphonesimulator -configuration Debug build
+xcodebuild -project V1.xcodeproj -target V1 -sdk iphonesimulator -configuration Debug build
 ```
 
 On the simulator there is no camera; use **Choose from Library** (add test
@@ -67,8 +67,8 @@ project's single biggest effort and can't be conjured from code.
 ## Layout
 
 ```
-SprayWall/
-  App/        SprayWallApp (SwiftData container + migration plan)
+V1/
+  App/        V1App (SwiftData container + migration plan)
   Models/     SchemaV1 (Wall, Hold, Route, RouteHold), shared enums, LocalUser
   Scan/       Perspective (quad detect + flatten), HoldDetection (ML + fallback),
               ColorAnalysis (k-means), ScanPipeline (orchestration)
