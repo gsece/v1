@@ -50,7 +50,7 @@ wall images stored as files in Application Support (never inline blobs).
 
 ## The ML model (not bundled)
 
-Per DESIGN §3.3, the custom hold-detection model is trained **once, at
+The custom hold-detection model is trained **once, at
 development time** — it needs a labeled dataset of wall photos, which is the
 project's single biggest effort and can't be conjured from code.
 
