@@ -2,8 +2,8 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-/// DESIGN 4.3 screen 4 — the wall image with its route list, filterable by
-/// grade, setter, or name (DESIGN user stories, Route Browsing).
+/// A wall: its image and route list, filterable by grade or setter and
+/// searchable by name.
 struct WallDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss

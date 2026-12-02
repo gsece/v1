@@ -33,17 +33,17 @@ extension CGRect {
 }
 
 enum HoldDetectionService {
-    /// Prefers the custom-trained Core ML object detector (DESIGN 3.2); falls
-    /// back to classical contour analysis until a model ships.
+    /// Prefers the custom-trained Core ML object detector; falls back to
+    /// classical contour analysis when no model is bundled (decision D11).
     static func makeDetector() -> HoldDetecting {
         MLHoldDetector() ?? ContourHoldDetector()
     }
 }
 
-/// Runs the custom-trained Core ML object-detection model (DESIGN 3.2/3.3).
-/// Add a Create ML–trained model named `HoldDetector.mlmodel`/`.mlpackage` to
-/// the Xcode project (compiled into the bundle as HoldDetector.mlmodelc) and
-/// this detector takes over from the fallback automatically.
+/// Runs the custom-trained Core ML object-detection model. Any model named
+/// `HoldDetector.mlmodel`/`.mlpackage` placed under `V1/` is compiled into the
+/// bundle as HoldDetector.mlmodelc, and this detector takes over from the
+/// fallback automatically (see docs/ml-training.md).
 /// `@unchecked Sendable`: both stored properties are `let` and never mutated
 /// after `init`, and `VNCoreMLModel` (not itself Sendable-audited by Apple)
 /// is only ever read to build a fresh request/handler pair per call — safe
@@ -75,10 +75,9 @@ final class MLHoldDetector: HoldDetecting, @unchecked Sendable {
     }
 }
 
-/// Classical-CV stand-in used until the trained model exists. Proposes
-/// candidate boxes from image contours; it over- and under-detects, which is
-/// exactly why the manual-correction UI is a required feature (DESIGN 2.1) —
-/// detection quality is expected to be iterative (DESIGN 3.3).
+/// Classical-CV fallback used when no trained model is bundled. Proposes
+/// candidate boxes from image contours; it over- and under-detects, which the
+/// required manual-correction step absorbs (decisions D5, D11).
 final class ContourHoldDetector: HoldDetecting {
     let sourceName = "contour analysis (no trained model bundled)"
 

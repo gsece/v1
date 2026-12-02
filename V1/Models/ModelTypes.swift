@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 /// How a hold may be used within a route. Independent of start/finish flags —
-/// a start hold is still a hand (or hand+foot) hold (DESIGN 2.3).
+/// a start hold is still a hand (or hand+foot) hold (decision D7).
 enum HoldUsage: String, Codable, CaseIterable, Identifiable {
     case hand
     case foot
@@ -31,7 +31,7 @@ enum HoldSizeCategory: String, Codable, CaseIterable {
 }
 
 /// Detected dominant color of a hold. Display metadata only — lighting-dependent,
-/// never a stable identity or matching key (DESIGN 2.2 note).
+/// never a stable identity or matching key (decision D12).
 struct HoldColor: Codable, Hashable {
     var red: Double
     var green: Double
@@ -43,9 +43,9 @@ struct HoldColor: Codable, Hashable {
     static let unknown = HoldColor(red: 0.5, green: 0.5, blue: 0.5, name: "gray")
 }
 
-/// V-scale grades (DESIGN: grade is V-scale).
+/// V-scale grades, V0 through V17.
 enum Grades {
-    static let all: [String] = ["VB"] + (0...17).map { "V\($0)" }
+    static let all: [String] = (0...17).map { "V\($0)" }
 
     static func index(of grade: String) -> Int {
         all.firstIndex(of: grade) ?? 0

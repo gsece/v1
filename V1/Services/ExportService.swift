@@ -1,8 +1,7 @@
 import UIKit
 import SwiftData
 
-// Codable DTOs so route and wall data are exportable/importable as JSON from
-// day one (DESIGN 2.5, 5 Export).
+// Codable DTOs for JSON export/import of routes and walls (decision D10).
 
 struct HoldDTO: Codable {
     var id: UUID
@@ -45,7 +44,7 @@ struct WallDTO: Codable {
     var routes: [RouteDTO]
 }
 
-/// Wall + routes + image, self-contained for backup/sharing (DESIGN 5 Export).
+/// Wall + routes + image, self-contained for backup/sharing.
 struct WallBundleDTO: Codable {
     var formatVersion: Int
     var wall: WallDTO

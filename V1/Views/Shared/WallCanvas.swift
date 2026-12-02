@@ -16,7 +16,7 @@ func aspectFitSize(of imageSize: CGSize, in container: CGSize) -> CGSize {
 }
 
 /// Pinch-to-zoom + pan container. Zoom is how dense/overlapping holds get
-/// disambiguated (DESIGN 5, hold hit-testing).
+/// disambiguated.
 struct ZoomableView<Content: View>: View {
     var doubleTapToReset = true
     let content: Content
@@ -121,7 +121,7 @@ struct WallCanvas<Overlay: View>: View {
     }
 }
 
-/// Nearest-center hit-testing (DESIGN 5): a tap resolves to the closest hold
+/// Nearest-center hit-testing: a tap resolves to the closest hold
 /// center within a threshold scaled by the hold's own size.
 func nearestHold(at point: CGPoint, in holds: [Hold]) -> Hold? {
     var best: (hold: Hold, distance: CGFloat)?

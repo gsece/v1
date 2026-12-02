@@ -1,0 +1,14 @@
+// Signing settings for the V1 target.
+//
+// The development team is per developer and isn't committed. To run on a
+// device, create Config/Local.xcconfig (gitignored) with your own team:
+//
+//   DEVELOPMENT_TEAM = ABCDE12345
+//
+// If the bundle identifier below is taken for your team, override it there too:
+//
+//   PRODUCT_BUNDLE_IDENTIFIER = com.example.v1
+
+PRODUCT_BUNDLE_IDENTIFIER = com.gabs.v1
+
+#include? "Local.xcconfig"

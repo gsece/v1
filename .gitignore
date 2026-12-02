@@ -19,3 +19,9 @@ xcuserdata/
 
 # macOS
 .DS_Store
+
+# ML training data (dev-time only, not part of the app bundle — see docs/ml-training.md)
+Training/
+
+# Per-developer signing (see Config/Signing.xcconfig)
+Config/Local.xcconfig

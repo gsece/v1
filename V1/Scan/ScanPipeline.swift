@@ -1,6 +1,6 @@
 import UIKit
 
-/// Orchestrates DESIGN 3.4 stages 2–3 on the perspective-corrected image:
+/// Runs the post-flattening scan stages on the perspective-corrected image:
 /// hold detection (Core ML detector or fallback) followed by per-hold feature
 /// extraction (dominant color, size category, position).
 enum ScanPipeline {
@@ -47,7 +47,7 @@ enum ScanPipeline {
         }
     }
 
-    /// Size category from bounding-box area relative to wall area (DESIGN 3.2).
+    /// Size category from bounding-box area relative to wall area.
     static func sizeCategory(for box: CGRect) -> HoldSizeCategory {
         let area = box.width * box.height
         if area < 0.0007 { return .small }

@@ -1,9 +1,9 @@
 import UIKit
 import simd
 
-/// DESIGN 3.4 stage 3 — dominant color per hold via k-means over a
-/// downsampled crop of the detection box. Classical CV, no ML. The result is
-/// display metadata only (DESIGN 2.2 note).
+/// Dominant color per hold via k-means over a downsampled crop of the
+/// detection box. Classical CV, no ML. The result is display metadata only
+/// (decision D12).
 enum ColorAnalysis {
     static func dominantColor(in image: CGImage, box: CGRect) -> HoldColor {
         let pixels = samplePixels(in: image, box: box)

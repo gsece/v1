@@ -2,8 +2,8 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-/// DESIGN 4.3 screen 1 — grid of saved walls with thumbnails, plus the
-/// archived versions kept by re-scans (read-only, DESIGN 2.1/2.3).
+/// Home screen: grid of saved walls with thumbnails, plus the read-only
+/// archived versions kept by re-scans (decision D6).
 struct WallGalleryView: View {
     @Environment(\.modelContext) private var modelContext
 

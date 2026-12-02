@@ -2,8 +2,8 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-/// DESIGN 4.3 screen 6 — the wall image with the route's holds highlighted
-/// per the DESIGN 2.4 visualization rules.
+/// A single route: the wall image with the route's holds ringed (see
+/// `HoldRings`), plus grade, setter, and legend.
 struct RouteDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss

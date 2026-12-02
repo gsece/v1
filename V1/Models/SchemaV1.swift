@@ -2,8 +2,8 @@ import Foundation
 import SwiftData
 import CoreGraphics
 
-/// Schema version 1 (DESIGN 2.3). Versioned from day one so the model can
-/// evolve with a migration plan (DESIGN 5, Data migration).
+/// Schema version 1. Versioned from the start so the model can evolve
+/// through `V1MigrationPlan` (decision D10).
 enum SchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
 
@@ -14,16 +14,15 @@ enum SchemaV1: VersionedSchema {
     /// A single scanned version of a spray wall. Re-scanning never mutates a
     /// wall in place: it archives this one and creates a new Wall with
     /// version + 1, so existing routes are never silently orphaned
-    /// (DESIGN 2.1 Re-scan, 2.3).
+    /// (decision D6).
     @Model
     final class Wall {
         var id: UUID = UUID()
         var name: String = ""
         var location: String?
-        // File name of the perspective-corrected wall image in Application
-        // Support (DESIGN 2.3 persistence note: image lives on disk, not
-        // inline in the store). Stored as a name rather than an absolute URL
-        // because the app container path changes between installs.
+        // File name of the wall image in Application Support (decision D8).
+        // A name rather than an absolute URL because the app container path
+        // changes between installs.
         var imageFileName: String = ""
         var version: Int = 1
         // Groups all versions of the same physical wall across re-scans so
@@ -61,8 +60,7 @@ enum SchemaV1: VersionedSchema {
         }
     }
 
-    /// A detected hold on a wall. v1 stores the detection bounding box
-    /// (segmentation/shape is deferred — DESIGN 2.3, `shape` not populated).
+    /// A detected hold on a wall, stored as its bounding box (decision D2).
     @Model
     final class Hold {
         var id: UUID = UUID()
@@ -72,7 +70,7 @@ enum SchemaV1: VersionedSchema {
         var y: Double = 0
         var width: Double = 0
         var height: Double = 0
-        // Dominant color — display only, never an identity key (DESIGN 2.2).
+        // Dominant color — display only, never an identity key (decision D12).
         var colorRed: Double = 0.5
         var colorGreen: Double = 0.5
         var colorBlue: Double = 0.5
@@ -132,7 +130,7 @@ enum SchemaV1: VersionedSchema {
         var gradeIndex: Int { Grades.index(of: grade) }
     }
 
-    /// usage and isStart/isFinish are independent dimensions (DESIGN 2.3):
+    /// usage and isStart/isFinish are independent dimensions (decision D7):
     /// a hold can be hand+foot AND the start, and multiple holds may be
     /// flagged start/finish (matched-hand starts).
     @Model

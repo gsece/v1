@@ -7,7 +7,7 @@ struct V1App: App {
 
     init() {
         do {
-            // Versioned schema + migration plan from day one (DESIGN 5, Data migration).
+            // Versioned schema + migration plan from the first release (decision D10).
             let schema = Schema(versionedSchema: SchemaV1.self)
             let configuration = ModelConfiguration(schema: schema)
             container = try ModelContainer(

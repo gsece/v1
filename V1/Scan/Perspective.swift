@@ -59,8 +59,9 @@ extension Quad {
     }
 }
 
-/// DESIGN 3.4 stage 1 — classical CV, no ML. A single homography flattens any
-/// one plane regardless of tilt; the manual corner-adjust UI is the required
+/// Wall detection and flattening — classical CV, no ML. A single homography
+/// flattens any one plane regardless of tilt (decision D4); the manual
+/// corner-adjust UI is the required
 /// fallback when auto-detection fails (more likely at steep angles).
 enum PerspectiveCorrector {
     // Shared across calls — a Metal-backed CIContext is expensive to spin up
@@ -94,7 +95,7 @@ enum PerspectiveCorrector {
     }
 
     /// Warps the photo so the quad becomes the full frame — the flat,
-    /// front-on wall image that v1 uses directly (DESIGN 2.2).
+    /// front-on wall image the app uses directly (decision D3).
     static func flatten(_ image: UIImage, quad: Quad) -> UIImage? {
         let upright = image.orientedUp
         guard let cgImage = upright.cgImage else { return nil }

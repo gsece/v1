@@ -11,8 +11,7 @@ enum ImageStoreError: LocalizedError {
 }
 
 /// Wall images live as files in Application Support, referenced by file name
-/// from the SwiftData store — never as inline blobs (DESIGN 2.3 persistence
-/// note, 5 Storage).
+/// from the SwiftData store — never as inline blobs (decision D8).
 enum ImageStore {
     private static let cache = NSCache<NSString, UIImage>()
 

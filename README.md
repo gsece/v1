@@ -1,80 +1,71 @@
 # V1
 
-iOS app for mapping personal climbing spray walls and setting routes on them —
-the v1 implementation of [DESIGN.md](DESIGN.md).
+iOS app for mapping personal climbing spray walls and setting routes on them.
 
-Photograph a wall → the app perspective-corrects the photo and detects holds →
-review/correct the detection → create routes by tapping holds → browse routes
-with hold highlighting.
+> V1 is in early, active development and hold detection is still being
+> trained. See [what's built so far](DESIGN.md#9-implementation-status).
+
+V1 has been, and continues to be, developed with AI using Claude Code.
+
+**How it works:** photograph your wall → V1 flattens the photo and detects
+the holds → fix any detection mistakes → set routes by tapping holds → browse
+routes with their holds highlighted.
+
+## Features
+
+- **Wall scanning** from the camera (with a framing guide) or the photo
+  library, with automatic wall-corner detection and manual corner adjustment.
+- **Hold detection** with a Core ML model when one is bundled, otherwise a
+  contour-analysis fallback. Every scan ends in a review step to add, delete,
+  move, and resize holds.
+- **Route setting**: tap holds, mark each as hand, foot, or both, flag start
+  and finish holds, or mark the route feet-free. Add a name, V-grade, and
+  setter.
+- **Route viewing** with rings drawn around holds, so their real color stays
+  visible.
+- **Multiple walls**, with grade and setter filters and name search.
+- **Re-scanning** keeps the old version and its routes, read-only, instead of
+  breaking them.
+- **JSON export and import** for routes and whole walls, image included.
+
+Everything runs on-device; photos never leave the phone.
 
 ## Running
 
-Open `V1.xcodeproj` in Xcode (16+) and run the **V1** target on an
-iOS 18+ simulator or device. From the command line:
+Requires Xcode 16+ and iOS 18+. Open `V1.xcodeproj` and run the **V1** target
+on a simulator. To run on a device, add your own development team under
+*Signing & Capabilities*. From the command line:
 
 ```sh
 xcodebuild -project V1.xcodeproj -target V1 -sdk iphonesimulator -configuration Debug build
 ```
 
-On the simulator there is no camera; use **Choose from Library** (add test
-photos with `xcrun simctl addmedia <device> photo.jpg`).
+The simulator has no camera, so use **Choose from Library**. Add test photos
+with `xcrun simctl addmedia <device> photo.jpg`.
 
-## What's implemented (MVP scope, DESIGN §7)
+The trained hold-detection model isn't in the repository yet, so a fresh clone
+uses the contour fallback. Detection is rough, but the review step makes scans
+usable. See [docs/ml-training.md](docs/ml-training.md) for how the model is
+trained and added.
 
-1. **Wall scanning** — camera (custom AVFoundation capture with guide overlay)
-   or photo-library import; automatic wall-corner detection (Vision rectangle
-   detection) with the required manual corner-adjust fallback; homography
-   flatten via `CIPerspectiveCorrection`.
-2. **Hold detection** — pluggable detector behind the `HoldDetecting`
-   protocol, followed by classical feature extraction (k-means dominant color,
-   size category). See "The ML model" below.
-3. **Manual correction** (required, DESIGN §2.1) — scan review screen: add
-   missed holds, delete false positives, move and resize boxes.
-4. **Routes** — tap-to-add holds with nearest-center hit-testing and
-   pinch-zoom disambiguation; per-hold usage (hand / foot / hand+foot) plus
-   independent start/finish flags; feet-free toggle; name, V-grade, setter.
-5. **Route viewing** — outline rings drawn just outside each hold's box (never
-   tint/fill): green = start, red = finish, cyan = hand, dashed yellow = foot,
-   combined cue for hand+foot, plus a "feet free" badge and legend.
-6. **Multiple walls** — gallery with thumbnails.
-7. **Re-scan with archiving** — re-scanning warns, then archives the current
-   wall version (image, holds, routes, read-only) and creates version n+1;
-   routes are never silently orphaned.
-8. **Export/import JSON** — routes JSON per wall/route, and a self-contained
-   wall bundle (wall + holds + routes + image) for backup/sharing. Imports
-   remap UUIDs; route imports validate hold references and skip mismatches.
+## Documentation
 
-Data is SwiftData with a **versioned schema + migration plan** (`SchemaV1`),
-UUIDs on every entity, an `ownerId` local-user concept for future sync, and
-wall images stored as files in Application Support (never inline blobs).
+- [DESIGN.md](DESIGN.md): how V1 works (scope, data model, scan pipeline,
+  architecture) and what's built so far.
+- [docs/decisions.md](docs/decisions.md): the key design decisions and why
+  they were made.
+- [docs/ml-training.md](docs/ml-training.md): training the hold detector.
 
-## The ML model (not bundled)
-
-The custom hold-detection model is trained **once, at
-development time** — it needs a labeled dataset of wall photos, which is the
-project's single biggest effort and can't be conjured from code.
-
-- The app looks for a compiled Core ML model named **`HoldDetector`** in the
-  bundle. Train an object detector with **Create ML** (bounding boxes),
-  drag the resulting `HoldDetector.mlmodel`/`.mlpackage` into the Xcode
-  project, and `MLHoldDetector` takes over automatically — no code changes.
-- Until then, a classical contour-analysis fallback proposes candidate boxes.
-  It over/under-detects by design expectation; the manual-correction screen
-  (a required feature precisely for this reason) makes scans usable anyway.
-- Bootstrapping the dataset: public hold datasets (e.g. Roboflow Universe,
-  check licenses) + your own captures; SAM as an offline labeling aid.
-
-## Layout
+## Project layout
 
 ```
 V1/
-  App/        V1App (SwiftData container + migration plan)
-  Models/     SchemaV1 (Wall, Hold, Route, RouteHold), shared enums, LocalUser
-  Scan/       Perspective (quad detect + flatten), HoldDetection (ML + fallback),
-              ColorAnalysis (k-means), ScanPipeline (orchestration)
-  Services/   ImageStore (files on disk), WallService (create/re-scan/delete),
-              ExportService (JSON DTOs, import/export)
-  Views/      WallGallery, AddWallFlow, CameraCapture, CornerAdjust,
-              ScanReview, WallDetail (+ WallViewer), RouteEditor, RouteDetail
-      Shared/ WallCanvas + ZoomableView, hold ring overlays + legend, JSONDocument
+  App/        App entry point and SwiftData container
+  Models/     SchemaV1 (Wall, Hold, Route, RouteHold), shared types
+  Scan/       Perspective correction, hold detection, color analysis,
+              scan pipeline
+  Services/   Image files, wall create/re-scan/delete, JSON export/import
+  Views/      Gallery, scan flow, wall and route screens
+    Shared/   Wall canvas with zoom, hold overlays, JSON document
+docs/         Decision log and ML training guide
 ```

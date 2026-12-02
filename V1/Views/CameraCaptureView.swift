@@ -1,8 +1,8 @@
 import SwiftUI
 import AVFoundation
 
-/// Custom AVFoundation camera with an alignment guide overlay (DESIGN 4.1,
-/// 4.3 screen 2). Calls `onFinish` with nil when the user cancels.
+/// Custom AVFoundation camera with an alignment guide overlay.
+/// Calls `onFinish` with nil when the user cancels.
 struct CameraCaptureView: View {
     var onFinish: (UIImage?) -> Void
 

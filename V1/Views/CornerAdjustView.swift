@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Manual wall-corner adjustment — the required fallback when automatic
-/// perspective detection fails (DESIGN 2.1), and a chance to fine-tune it
+/// perspective detection fails (decision D4), and a chance to fine-tune it
 /// when it succeeds.
 struct CornerAdjustView: View {
     let image: UIImage

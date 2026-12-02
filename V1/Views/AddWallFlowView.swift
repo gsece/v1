@@ -1,10 +1,10 @@
 import SwiftUI
 import PhotosUI
 
-/// The full scan flow (DESIGN 3.4): photo input → perspective correction with
-/// manual corner fallback → hold detection → manual correction → save.
+/// The full scan flow: photo input → perspective correction with manual
+/// corner fallback → hold detection → manual correction → save.
 /// With `rescanOf` set, saving archives the old wall version and creates the
-/// next version instead (DESIGN 2.1 Re-scan).
+/// next version instead (decision D6).
 struct AddWallFlowView: View {
     var rescanOf: Wall? = nil
 
@@ -108,7 +108,7 @@ struct AddWallFlowView: View {
         .interactiveDismissDisabled(step != .source)
     }
 
-    // MARK: - Step 1: photo source + guidance (DESIGN 2.1 Photo guidance)
+    // MARK: - Step 1: photo source + guidance
 
     private var sourceStep: some View {
         ScrollView {

@@ -1,9 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// DESIGN 4.3 screen 5 — tap holds to build a route; set each hold's usage
+/// Route editor: tap holds to build a route; set each hold's usage
 /// (hand / foot / hand+foot) and start/finish flags; name, grade, setter,
-/// and feet-free toggle. Zoom disambiguates dense holds (DESIGN 5).
+/// and feet-free toggle. Zoom disambiguates dense holds.
 struct RouteEditorView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss

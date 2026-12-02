@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Required manual-correction UI (DESIGN 2.1, 3.4 stage 5): review detected
+/// Required manual-correction UI (decision D5): review detected
 /// holds on the corrected image, add missed holds, remove false positives,
 /// and move/resize boxes.
 struct ScanReviewView: View {

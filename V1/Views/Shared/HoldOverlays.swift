@@ -7,9 +7,8 @@ struct RouteHoldMark {
     var isFinish: Bool
 }
 
-/// Draws hold highlights over the wall image. Marked holds get rings per the
-/// DESIGN 2.4 visualization rules; unmarked holds can optionally show a faint
-/// outline as a tap affordance.
+/// Draws hold highlights over the wall image. Marked holds get `HoldRings`;
+/// unmarked holds can optionally show a faint outline as a tap affordance.
 struct HoldMarkersOverlay: View {
     let holds: [Hold]
     var marks: [UUID: RouteHoldMark] = [:]
@@ -40,7 +39,7 @@ struct HoldMarkersOverlay: View {
     }
 }
 
-/// DESIGN 2.4: semi-transparent rings drawn just outside the hold's edge —
+/// Decision D9: semi-transparent rings drawn just outside the hold's edge —
 /// outline only, never a tint or fill, so the hold's real color and shape
 /// stay fully visible. Start/finish rings stack outside the usage ring.
 struct HoldRings: View {
@@ -93,7 +92,7 @@ struct HoldRings: View {
     }
 }
 
-/// Badge shown when a route allows any feet (DESIGN 2.4).
+/// Badge shown when a route allows any feet.
 struct FeetFreeBadge: View {
     var body: some View {
         Text("FEET FREE")
