@@ -7,7 +7,7 @@ struct JSONDocument: FileDocument {
 
     var data: Data
 
-    init(data: Data = Data()) {
+    init(data: Data) {
         self.data = data
     }
 

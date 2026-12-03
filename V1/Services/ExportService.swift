@@ -133,7 +133,6 @@ enum ExportService {
     /// Imports a wall bundle as a new wall. All UUIDs are remapped so an
     /// import can never collide with existing local data.
     @MainActor
-    @discardableResult
     static func importWallBundle(_ data: Data, context: ModelContext) throws -> Wall {
         let bundle = try decoder.decode(WallBundleDTO.self, from: data)
         guard let base64 = bundle.imageJPEGBase64,

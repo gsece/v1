@@ -93,7 +93,6 @@ enum SchemaV1: VersionedSchema {
         var boundingBox: CGRect { CGRect(x: x, y: y, width: width, height: height) }
         var position: CGPoint { CGPoint(x: x + width / 2, y: y + height / 2) }
         var color: HoldColor { HoldColor(red: colorRed, green: colorGreen, blue: colorBlue, name: colorName) }
-        var size: HoldSizeCategory { HoldSizeCategory(rawValue: sizeRaw) ?? .medium }
     }
 
     @Model
@@ -148,10 +147,7 @@ enum SchemaV1: VersionedSchema {
             self.isFinish = isFinish
         }
 
-        var usage: HoldUsage {
-            get { HoldUsage(rawValue: usageRaw) ?? .hand }
-            set { usageRaw = newValue.rawValue }
-        }
+        var usage: HoldUsage { HoldUsage(rawValue: usageRaw) ?? .hand }
     }
 }
 
