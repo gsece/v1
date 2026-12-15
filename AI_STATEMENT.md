@@ -1,0 +1,3 @@
+# AI Statement
+
+I use AI throughout this project, for thinking, writing and coding. It opens up possibilities that would have taken me much longer to find, or that I wouldn't have found at all. I then use my own judgment to refine them for what I'm actually trying to build, and I often learn something new along the way. I don't extend AI a fixed level of trust, because its accuracy changes with every task and every prompt. What I trust is my own judgment about which changes need careful review and which are straightforward or good enough as they are. Whatever role AI played, everything here is my responsibility, and any design flaw or bug that got through is one I missed.
